@@ -12,8 +12,9 @@
 
 {{- with .Params.image -}}
 <meta property='og:image' content='{{ . | absURL }}'>
-{{- else -}}
-{{- with .Site.Params.Social.email -}}
+{{- else with .Site.Params.Social.image -}}
+<meta property='og:image' content='{{ . | absURL }}'>
+{{- else with .Site.Params.Social.email -}}
 <meta property='og:image' content='https://www.gravatar.com/avatar/
         {{- . | md5 -}}
         ?s=256'>
@@ -44,7 +45,6 @@
 <meta property='article:section' content='{{- .Section | title -}}'>
 {{- range .Params.tags -}}
 <meta property='article:tag' content='{{ . }}'>
-{{- end -}}
 {{- end -}}
 
 {{- $dateFormat := "2006-01-02T15:04:05Z07:00" -}}
